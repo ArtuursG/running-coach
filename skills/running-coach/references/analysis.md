@@ -80,6 +80,41 @@ End every analysis with what changes next time, in the runner's language:
 - long run decoupling > 10 % → keep the long run, slow it down, check fuel and heat
 - EF rising over weeks → say so; it's motivating and it's real progress
 
+## Progress audit: is the training still working?
+
+When the runner asks "am I improving?", "is my plan too easy?", "why am I not getting faster?",
+every 4 weeks in a review, and at the end of a block without a season plan: run
+`scripts/progress_audit.py` on 16–24 weeks of activities plus the session rows of the key sessions
+and long runs (`strava_data.py session --json` with Strava, `analyze_session.py --json` with
+TrainingPeaks). Build the answer on its signals; don't eyeball weekly totals: where a block starts
+and one big week change the picture, and the 12-week trend doesn't depend on either.
+
+| Signals together | What it usually means | What to discuss |
+|---|---|---|
+| `EASY_EF_FLAT` + `QUALITY_IMPROVING` | the top end responds to the sessions, the aerobic base doesn't: easy volume is the limiter | more easy running (another run first, then longer runs) before more intensity (`methodology.md` §2 "Volume and consistency first") |
+| `EASY_EF_FLAT` + `VOLUME_PLATEAU` or a flat `VOLUME_TREND` | the stimulus stopped growing | a progression inside `methodology.md` §4 |
+| `LONG_SHARE_HIGH` | the week leans on one run; the others are short | lengthen the short runs or add one before the long run grows |
+| `WEEKLY_SPIKES`, `UNEVEN_WEEKS` | load comes in jumps, not steps | steadier weeks: the same total with less risk |
+| `QUALITY_FLAT` or `_FALLING` while volume rises | fatigue, or stale zones | readiness, sleep, the zones |
+| `EASY_EF_FALLING` | fatigue, illness, heat, or easy runs drifting harder | readiness, sleep, the easy HR |
+| `TEMPERATURE_CONFOUND` | heat or cold moved the HR | compare runs in similar weather; a gain made in the cold is smaller than it looks |
+
+- **Measure against what's realistic**: ~2–4 % on race time per 12–16-week block for someone
+  training consistently, more for a runner coming back (`onboarding.md` §4). Slow is relative to
+  the inputs: the same plan with half the runs done is an adherence problem, not a plan problem.
+- **"Too conservative" is a claim to prove, both ways.** Volume rising under ~5 % per 4 weeks for
+  12+ weeks, with no injury, illness or readiness flags and time the runner says they have, is
+  room to progress: propose it inside §4 (+10–15 % per build week, a deload every 3–4 weeks, the
+  30-day long-run rule). Harder is not the default answer: with a flat EF the next step is easy
+  volume and frequency, not a second hard session.
+- **Check the inputs before blaming the plan**: planned vs done, sleep, life stress, other sports,
+  niggles, and the runner's own notes on the activities.
+- **No race or test in 12+ weeks means no verdict on race fitness.** Offer a 5 km time trial or a
+  30-min test (`methodology.md` "Settling the threshold"); it also settles the zones.
+- EF here is whole-run speed per beat from lap averages (Strava) or graded speed per beat
+  (TrainingPeaks): compare flat runs with flat runs.
+- Write the numbers and the decision into the profile's decision log.
+
 ## Durability on long runs
 
 For runs of 90+ min `analyze_session.py` also reports **durability**: how much efficiency (graded

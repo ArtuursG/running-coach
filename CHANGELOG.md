@@ -3,6 +3,27 @@
 All notable changes. Versions follow semver; installed copies update when the version in
 `.claude-plugin/plugin.json` changes.
 
+## Unreleased
+
+- **Strava connector data reads everywhere.** The official connector (mcp.strava.com) returns
+  `start_local`, distance and time under `summary` and units from the page's `value_units`
+  (km with `use_preferred_units`, metres without), not the Strava API's flat fields:
+  `check_week.py` crashed on its pages ("workout without a date") and `terrain.py` found no runs.
+  New `strava_data.py` reads both shapes and every unit (km, metres, miles, feet) and gives
+  weekly totals with other sports (`weeks`, for `history_summary.py --weeks`), simple run rows
+  (`runs`), and a session read from `get_activity_performance` laps (`session`): reps found from
+  laps of the same length that run clearly faster, recoveries, strides, warm-up and cool-down, or
+  a steady run with efficiency and pace:HR drift; its `--json` row has the shape of
+  `analyze_session.py --json`. `check_week.py` and `terrain.py` take the pages as saved.
+- **Progress audit.** `progress_audit.py` answers "is the training still working?": 4-week blocks
+  (runs, km, hours, longest run, weeks off, other sports), the 12-week volume trend, plateau,
+  a stalled long run and its share of the week, weekly spikes, uneven weeks, the trend of
+  aerobic efficiency on steady runs and of rep speed per heartbeat, with a warning when the
+  temperature moved enough to fake or hide a change. `analysis.md` "Progress audit" says how to
+  read the signals together and when "too conservative" is proven; SKILL.md has an Audit mode.
+- `strava.md` describes the connector as it is now (eligibility, search, best efforts,
+  performance laps) and the Strava-only workflow; onboarding's Strava long view uses the scripts.
+
 ## 0.17.1
 
 - **Every run goes to TrainingPeaks structured, not as text.** The rule that easy and long runs

@@ -102,9 +102,12 @@ So study **12–24 months** before judging the present.
    week, race week). That shows what training produced their best result: volume, long runs,
    key sessions.
 
-**Long view (Strava):** `list_activities` page by page for the period (use the date filters if
-available). Aggregate into weekly totals and run `history_summary.py --weeks weeks.json`. Find
-races by name and pace.
+**Long view (Strava):** `search_activities` (runs only, a date range) or `list_activities` page
+by page for the period; save each page as it came. `strava_data.py weeks page*.json --json >
+weeks.json`, then `history_summary.py --weeks weeks.json` (`strava.md`). Find races with the
+`RACE` tag, by name and pace, and best efforts with `get_athlete_best_efforts` (per year). Read
+the runner's own notes in the activity descriptions: injuries, breaks and bad nights often show
+up there first.
 
 **Long view (no data):** ask instead: "How did last year go? Your biggest weeks, best races and
 how you prepared for them, longer breaks or injuries, and what worked and what didn't."

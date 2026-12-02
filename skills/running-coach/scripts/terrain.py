@@ -6,7 +6,8 @@ Usage:
 
 Each file holds one run or a list of runs, in any of these shapes:
   TrainingPeaks:  tp_get_workout output (metrics.elevation_gain, metrics.distance_actual_km)
-  Strava:         list_activities items (total_elevation_gain in m, distance in m, name)
+  Strava:         list_activities items (total_elevation_gain in m, distance in m, name), or the
+                  connector's pages as saved (summary.elevation_gain, units from value_units)
   simple:         {"date": "2026-10-25", "km": 11.6, "elev_m": 244, "title": "easy", "kind": "easy"}
 
 "kind" (easy | long | quality | race) is optional. When given, the summary splits by it, which
@@ -15,8 +16,12 @@ answers the question that matters: are the easy runs hilly while quality happens
 Classes by gain per km: flat < 10, rolling 10-25, hilly 25-50, mountain > 50 m/km.
 """
 import json
+import os
 import sys
 from statistics import median
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import strava_data  # noqa: E402
 
 CLASSES = [(10, "flat"), (25, "rolling"), (50, "hilly"), (float("inf"), "mountain")]
 
@@ -52,6 +57,7 @@ def load(paths):
     for p in paths:
         with open(p) as f:
             data = json.load(f)
+        data = strava_data.as_workouts(data)
         if isinstance(data, dict):
             data = data.get("workouts") or data.get("activities") or [data]
         runs += [n for n in (normalize(r) for r in data) if n]

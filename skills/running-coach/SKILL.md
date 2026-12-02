@@ -28,6 +28,7 @@ Figure out which mode the runner wants. Ask only if it's genuinely unclear.
 | **Check-in** | "should I run today?", "slept badly", "my calf hurts", "I have a cold" (pain and illness go to the TP diary), the scheduled morning brief | `references/checkin-and-race.md` |
 | **Analyse** | "how was my long run?", "look at Wednesday's intervals" (incl. durability on long runs) | `references/analysis.md` |
 | **Predict** | "what could I run a 10k in now?", "is 3:20 realistic for my spring marathon?" | `references/analysis.md` "Race predictions" |
+| **Audit** | "am I improving?", "is my plan too easy?", "why am I not getting faster?", every 4 weeks | `references/analysis.md` "Progress audit" |
 | **Race** | "race plan / pacing / what to eat", "plán na Prahu" (course, weather, splits, fuelling) | `references/checkin-and-race.md` "Race day" |
 | **Fuelling practice** | "how do I train my stomach for gels?", fuelling on long runs before a race | `references/workouts.md` "Fuelling practice" |
 | **Strength** | "add strength", or the profile says they want it; discuss whether and what setting first | `references/strength.md` |
@@ -53,6 +54,8 @@ library; `weather.py` is the one that goes online (Open-Meteo, by coordinates).
 | `forecast.py` | current form and a race-day forecast per race | `analysis.md` "Race predictions" |
 | `race_plan.py`, `weather.py` | race target with the weather, splits by course, fuelling | `checkin-and-race.md` "Race day" |
 | `history_summary.py`, `terrain.py` | 1–2 years of history; how hilly the runs are | `onboarding.md` |
+| `strava_data.py` | Strava connector pages → weekly totals and runs; a session read from its laps | `strava.md` |
+| `progress_audit.py` | is the training still working: volume, long run, consistency, efficiency trends | `analysis.md` "Progress audit" |
 | `season_plan.py`, `key_sessions.py` | season plan, key-session roadmap, actuals, re-planning | `season.md` |
 | `block_report.py`, `page_docs.py` | what a block brought; rows for the plan page | `season.md` §4, §6 |
 | `tp_structure.py`, `export_ics.py` | a session for TrainingPeaks; a calendar file | `week.md` §5 |
@@ -171,7 +174,8 @@ not pace.
 
 For the 1–2 sessions that matter (the key quality session, the long run), run `tp_analyze_workout`
 and then `scripts/analyze_session.py` on the file it saves (`data_file`), with `--lthr`,
-`--threshold-pace` and `--easy-cap`. Structured sessions get rep-by-rep pace, evenness, fade and
+`--threshold-pace` and `--easy-cap`. With Strava, save `get_activity_performance` and run
+`scripts/strava_data.py session` with `--date` and the same options (`strava.md`). Structured sessions get rep-by-rep pace, evenness, fade and
 HR vs. LTHR, per kind of rep; compare the reps with the planned paces yourself. Steady runs get
 decoupling, EF and time above the easy cap. Read the numbers with
 `references/analysis.md`, and track EF and decoupling of comparable long runs over the weeks:

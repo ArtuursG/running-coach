@@ -18,6 +18,8 @@ Workout shapes accepted in "history" and "plan" (tool output can be pasted as-is
   TrainingPeaks:   date, duration_actual / duration_planned (hours),
                    distance_actual_km / distance_planned_km, sport
   Strava:          start_date_local, moving_time (s), distance (m), sport_type
+  Strava connector: list_activities / search_activities pages as saved (start_local, summary.*,
+                   value_units), one page or a list of pages
 "history" may also be the raw tool response ({"workouts": [...]} or {"activities": [...]}).
 TrainingPeaks workouts that were planned but never done (no duration_actual) are ignored,
 except those still ahead of "today" in the current week, which count as planned volume.
@@ -45,9 +47,13 @@ Checks (references/methodology.md §4, references/sources.md):
 Output: one line per check, prefixed OK / WARN / FAIL. Exit code 1 if any FAIL.
 """
 import json
+import os
 import sys
 from collections import defaultdict
 from datetime import date, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import strava_data  # noqa: E402
 
 SPIKE_TOLERANCE_KM, SPIKE_TOLERANCE_MIN = 0.3, 3  # rounding slack on the +10 % single-run rule
 HARD_TYPES = {"tempo", "threshold", "intervals", "hills", "race"}
@@ -245,6 +251,8 @@ def spike_checks(data, plan, plan_start, prior, today, report):
 def main(path):
     with open(path) as f:
         data = json.load(f)
+    # the Strava connector nests distance and time under "summary" and dates in "start_local"
+    data["history"] = strava_data.as_workouts(data.get("history", []))
     role = data.get("week_role", "build")
     today = date.fromisoformat(data["today"]) if data.get("today") else date.today()
     plan = data["plan"]
